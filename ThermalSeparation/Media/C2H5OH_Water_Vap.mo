@@ -9,7 +9,7 @@ package C2H5OH_Water_Vap "2 components: C2H5OH, H2O"
      constant SI.Temperature henry_T_norm=298 "norm temperature";
 
   import
-    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
 
         extends ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture(
                                                                              delta_hv_medium = true,

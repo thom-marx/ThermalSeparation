@@ -9,7 +9,7 @@ package H2O_O2_CO2_SO2_HCl_HF_N2 "7C, Rauchgas: H2O, O2, CO2, SO2, HCl, HF, N2"
      constant SI.Temperature henry_T_norm=298 "norm temperature";
 
   import
-    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
   extends ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture(
                               nS=7,nSubstance=7, V = {13.1, 16.3, 26.7, 41.8, 23.3, 17.0, 18.5},  eq_Tsonopoulos = {6, 1, 1, 5, 1, 1, 1},  sigma = {2.641, 3.467, 3.941, 4.112, 3.339, 3.148, 3.798},
 epsilon_k = { 809.1,106.7, 195.2, 335.4, 344.7, 330, 71.4},

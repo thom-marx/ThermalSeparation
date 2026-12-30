@@ -9,7 +9,7 @@ package N2_H2O_CO2_O2 "4 components: N2, H2O, CO2, O2"
      constant SI.Temperature henry_T_norm=298 "norm temperature";
 
   import
-    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
   extends ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture(
                                                                              delta_hv_medium = true,
                               nS=4,nSubstance=4,V = {18.5, 13.1, 26.7, 16.3},  eq_Tsonopoulos = {1, 6, 1, 1}, sigma = {3.798, 2.641, 3.941, 3.467}, epsilon_k = {71.4, 809.1, 195.2, 106.7},

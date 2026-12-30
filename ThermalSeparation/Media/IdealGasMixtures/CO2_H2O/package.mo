@@ -8,7 +8,7 @@ package CO2_H2O "CO2, H2O"
      constant SI.Temperature henry_T_norm=298 "norm temperature";
 
   import
-  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
 
 
 extends ThermalSeparation.Media.BaseMediumVapour(MMX={ 0.0440095,  0.01801528}, delta_hv_medium=true,nSubstance=2,V = {26.7,13.1},  eq_Tsonopoulos = {1,6}, sigma = {3.941,2.641}, epsilon_k = {195.2,809.1});
