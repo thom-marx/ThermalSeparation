@@ -10,7 +10,7 @@ constant Boolean psat_Antoine = false;
   "constant to calculate temperature dependency";
      constant Modelica.Units.SI.Temperature henry_T_norm=298 "norm temperature";
   import
-  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
 
 
   extends ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture(
@@ -28,7 +28,7 @@ constant Boolean psat_Antoine = false;
       {ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.H2O,
         ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.O2,
         ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.CO2,
-        ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.N2},                            R_const=data.R);
+        ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.N2},                            R_const=data.R_s);
 
 
  redeclare replaceable model extends BaseProperties(

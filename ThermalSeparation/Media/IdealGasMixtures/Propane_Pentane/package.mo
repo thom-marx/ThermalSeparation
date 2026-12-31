@@ -10,7 +10,7 @@ package Propane_Pentane "Propane, Pentane"
      constant SI.Temperature henry_T_norm=298 "norm temperature";
 
   import
-  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
 
 
 extends ThermalSeparation.Media.BaseMediumVapour(MMX={ 0.0441,  0.07215}, delta_hv_medium=true,nSubstance=2,V = {66.18,107.22},  eq_Tsonopoulos = {1,1}, sigma = {0.016,0.016}, epsilon_k = {206,269});

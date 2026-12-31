@@ -9,7 +9,7 @@ package H2O_CO2_Vap "H2O,CO2: CO2 separation with MEA"
      constant Modelica.Units.SI.Temperature henry_T_norm=298 "norm temperature";
 
 import
-  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+  ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
 
 
   extends ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture(
@@ -29,7 +29,7 @@ import
     Temperature(start=500, nominal=500),
     fluidConstants={ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.FluidData.H2O,ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.FluidData.CO2},
     data={ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.H2O,ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasesData.CO2},
-    R_const=data.R);
+    R_const=data.R_s);
 
 
   redeclare replaceable model extends BaseProperties(

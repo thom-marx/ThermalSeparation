@@ -9,7 +9,7 @@ constant Boolean psat_Antoine = false;
      constant SI.Temperature henry_T_norm=298 "norm temperature";
 
   import
-    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices.ReferenceEnthalpy;
+    ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices.ReferenceEnthalpy;
   extends ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture(
                               nS=4,nSubstance=4, V = {13.1, 16.3, 26.7, 18.5}, eq_Tsonopoulos = {6, 1, 1, 1},  sigma = {2.641, 3.467, 3.941, 3.798}, epsilon_k = {809.1,106.7, 195.2, 71.4},
     SpecificEnthalpy(start=if referenceChoice == ReferenceEnthalpy.ZeroAt0K then

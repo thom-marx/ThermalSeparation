@@ -29,7 +29,7 @@ partial package BaseIdealGasMixture
     "Default value for pressure of medium (for initialization)";
   constant Temperature T_default = Modelica.Units.Conversions.from_degC(20)
     "Default value for temperature of medium (for initialization)";
-  constant SpecificEnthalpy h_default = ThermalSeparation.Media.IdealGasMixtures.BaseClasses.BaseIdealGasMixture.specificEnthalpy_pTX(
+  constant SpecificEnthalpy h_default = specificEnthalpy_pTX(
                                                              p_default, T_default, X_default)
     "Default value for specific enthalpy of medium (for initialization)";
   constant MassFraction X_default[nX]=reference_X
@@ -419,7 +419,7 @@ end specificGibbsEnergy;
 
  function h_TX "Return specific enthalpy"
     import
-      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices;
+      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices;
     extends Modelica.Icons.Function;
     input SI.Temperature T "Temperature";
     input MassFraction X[:]=reference_X
@@ -433,7 +433,7 @@ end specificGibbsEnergy;
     output SI.SpecificEnthalpy h "Specific enthalpy at temperature T";
  algorithm
    h := (if fixedX then reference_X else X)*{
-     ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasNasa.h_T(
+     ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasFunctions.h_T(
      data[i],
      T,
      exclEnthForm,
@@ -444,7 +444,7 @@ end specificGibbsEnergy;
 
  function h_TX_der "Return specific enthalpy derivative"
     import
-      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.PartialMedium.Choices;
+      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Choices;
     extends Modelica.Icons.Function;
     input SI.Temperature T "Temperature";
     input MassFraction X[nX] "Independent Mass fractions of gas mixture";
@@ -463,7 +463,7 @@ end specificGibbsEnergy;
       data[i], T)*reference_X[i]) for i in 1:nX) else dT*sum((
      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.Functions.cp_T(
       data[i], T)*X[i]) for i in 1:nX) + sum((
-     ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasNasa.h_T(
+     ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasFunctions.h_T(
       data[i], T)*dX[i]) for i in 1:nX);
    annotation (InlineNoEvent=false, Inline = false);
  end h_TX_der;
@@ -512,7 +512,7 @@ end specificGibbsEnergy;
    output SpecificEntropy s "specific entropy";
  algorithm
     s := sum(
-      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasNasa.s0_T(
+      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasFunctions.s0_T(
       data[i], T)*X[i] for i in 1:size(X, 1));
  end s_TX;
 
@@ -547,7 +547,7 @@ end specificGibbsEnergy;
  algorithm
    X := if reducedX then cat(1,state.X,{1-sum(state.X)}) else state.X;
     h_component := {
-      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasNasa.h_T(
+      ThermalSeparation.Media.IdealGasMixtures.BaseClasses.Common.SingleGasFunctions.h_T(
        data[i],
        state.T,
        excludeEnthalpyOfFormation,
@@ -1035,7 +1035,7 @@ average of the pure component conductivities.
       redeclare function extends f_nonlinear
         "note that this function always sees the complete mass fraction vector"
       algorithm
-        y := s_TX(x,X)- data[:].R*X*Modelica.Math.log(p/reference_p)
+        y := s_TX(x,X)- data[:].R_s*X*Modelica.Math.log(p/reference_p)
           + MixEntropy(massToMoleFractions(X,data[:].MM));
       end f_nonlinear;
 
@@ -1062,8 +1062,8 @@ average of the pure component conductivities.
   //   algorithm
   //     T := temperature_phX(p,h,X);
   //     R := if (not reducedX) then
-  //       sum(data[i].R*X[i] for i in 1:size(substanceNames, 1)) else
-  //       sum(data[i].R*X[i] for i in 1:size(substanceNames, 1)-1) + data[end].R*(1-sum(X[i]));
+  //       sum(data[i].R_s*X[i] for i in 1:size(substanceNames, 1)) else
+  //       sum(data[i].R_s*X[i] for i in 1:size(substanceNames, 1)-1) + data[end].R_s*(1-sum(X[i]));
   //     d := p/(R*T);
   //   end density_phX;
 
